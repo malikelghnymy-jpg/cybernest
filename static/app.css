@@ -10,3 +10,12 @@ a{color:var(--cyan)}.logo{font-weight:800;letter-spacing:.08em;text-decoration:n
 fieldset label{display:block}progress{width:100%;accent-color:var(--violet)}.narrow{max-width:26rem}
 input[type=text],input[type=password]{width:100%;padding:.6rem;border-radius:.4rem;border:1px solid var(--line);background:#0d1a38;color:var(--text)}
 input[type=email],textarea{width:100%;padding:.6rem;border-radius:.4rem;border:1px solid var(--line);background:#0d1a38;color:var(--text)}
+body{background:radial-gradient(60rem 30rem at 85% -5%,#3b2a7a55,transparent),var(--bg);min-height:100vh}
+header{border-bottom:1px solid var(--line)}nav a,nav .link{text-decoration:none;color:var(--text);padding:.3rem 0}nav a:hover,nav .link:hover{color:var(--cyan)}
+.logo{color:var(--cyan);font-size:1.25rem}.hero{padding:4rem 0 3rem}h1{letter-spacing:-.03em;margin:.5rem 0 1rem}.lead{font-size:1.2rem;color:#b9c8e6;max-width:30rem}
+.ghost{background:none;color:var(--cyan);border:1px solid var(--cyan)}
+.demo{text-align:center;box-shadow:0 0 4rem #38e1ff1f}
+.ring{width:11rem;aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--bg) 82%,transparent 83%),conic-gradient(var(--cyan) 62%,#ffffff1a 0)}
+.ring strong{font-size:3.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}.cards a{color:var(--text);text-decoration:none;margin:0;transition:border-color .2s}.cards a:hover{border-color:var(--cyan)}.cards h2{font-size:1.15rem;color:var(--cyan);margin:0}
+fieldset legend{font-weight:600;padding:0 .4rem}fieldset label{padding:.3rem 0;cursor:pointer}

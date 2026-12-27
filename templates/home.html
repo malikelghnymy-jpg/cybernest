@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block main %}
-<section class="hero"><div><h1>Your Digital World. More Secure.</h1><p>Answer eight questions, see where your habits leave you exposed, and get a clear order for fixing them.</p><a class="btn" href="{% url 'assess' %}">Start the assessment</a></div>
-<aside class="panel"><p>Example result (demo data)</p><strong class="score">62</strong><p>Moderate risk. First fix: turn on multi-factor authentication.</p></aside></section>
-<h2>What you can do today</h2><ul><li>Check your security habits with a 0–100 awareness score.</li><li>Get recommendations for your weakest areas first.</li><li>Create an account to keep your history.</li></ul>
-<p class="note">The score measures security awareness from your answers. It is not a technical audit and nothing is scanned.</p>{% endblock %}
+<section class="hero"><div><h1>Your Digital World. More Secure.</h1><p class="lead">Find the weak spots in your security habits, then practise fixing them.</p><p><a class="btn" href="{% url 'assess' %}">Start the assessment</a> <a class="btn ghost" href="{% url 'learn' %}">Explore the labs</a></p></div>
+<aside class="panel demo"><div class="ring"><strong>62</strong></div><p><b>Example result (demo data)</b><br>Moderate risk. First fix: turn on multi-factor authentication.</p></aside></section>
+<section class="cards"><a class="panel" href="{% url 'assess' %}"><h2>Assessment</h2><p>Eight questions, a score out of 100 and your next steps.</p></a><a class="panel" href="{% url 'quiz' 'phishing' %}"><h2>Phishing lab</h2><p>Judge fictional messages and see why.</p></a><a class="panel" href="{% url 'learn' %}"><h2>Cyber academy</h2><p>Short lessons and quizzes, including networking.</p></a><a class="panel" href="{% url 'business' %}"><h2>For businesses</h2><p>A prioritised checklist you can download.</p></a></section>
+<p class="note">Scores measure awareness from your answers. Nothing is scanned.</p>{% endblock %}
