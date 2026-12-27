@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block main %}
+<section class="hero"><div><h1>Your Digital World. More Secure.</h1><p>Answer eight questions, see where your habits leave you exposed, and get a clear order for fixing them.</p><a class="btn" href="{% url 'assess' %}">Start the assessment</a></div>
+<aside class="panel"><p>Example result (demo data)</p><strong class="score">62</strong><p>Moderate risk. First fix: turn on multi-factor authentication.</p></aside></section>
+<h2>What you can do today</h2><ul><li>Check your security habits with a 0–100 awareness score.</li><li>Get recommendations for your weakest areas first.</li><li>Create an account to keep your history.</li></ul>
+<p class="note">The score measures security awareness from your answers. It is not a technical audit and nothing is scanned.</p>{% endblock %}

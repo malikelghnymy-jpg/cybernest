@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block main %}<h1>Your awareness score</h1><strong class="score">{{ score }}</strong><p>{{ risk }}</p>{% include "advice.html" %}
+<p class="note">This is not a technical security audit.{% if not user.is_authenticated %} This result was not saved. <a href="{% url 'register' %}">Create an account</a> to keep future results.{% endif %}</p>{% endblock %}
