@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block main %}<h1>Learn and practise</h1><p class="note">Short introductory modules. Completing them is not an accredited certification.</p>
+{% regroup items by 1 as groups %}{% for g in groups %}<h2>{{ g.grouper }}</h2>{% for i in g.list %}<div class="panel"><a href="{% url 'quiz' i.0 %}">{{ i.2 }}</a><br><span class="note">{{ i.3 }}</span></div>{% endfor %}{% endfor %}{% endblock %}

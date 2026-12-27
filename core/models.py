@@ -7,3 +7,11 @@ class Assessment(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     class Meta:
         ordering = ["-created", "-id"]
+
+class QuizResult(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    slug = models.CharField(max_length=30)
+    score = models.PositiveSmallIntegerField()
+    created = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        ordering = ["-created", "-id"]
