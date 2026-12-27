@@ -21,7 +21,7 @@ def limit(view):
     @wraps(view)
     def wrapped(request, *a, **kw):
         if request.method == "POST":
-            key = f"rl:{request.path}:{request.META.get('REMOTE_ADDR')}"
+            key = f"rl:{request.path}:{request.META.get('HTTP_X_REAL_IP', request.META.get('REMOTE_ADDR'))}"
             cache.add(key, 0, 300)
             if cache.incr(key) > 10:
                 return HttpResponse("Too many attempts. Try again in 5 minutes.", status=429)
