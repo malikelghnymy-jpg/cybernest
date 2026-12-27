@@ -41,3 +41,20 @@ class Learn(TestCase):
         for url in ("/learn/", "/pricing/"):
             self.assertEqual(self.client.get(url).status_code, 200)
         self.assertEqual(self.client.get("/learn/nope/").status_code, 404)
+
+@override_settings(SECURE_SSL_REDIRECT=False)
+class Business(TestCase):
+    def test_report_ownership_and_contact(self):
+        from .business import BUSINESS
+        from .models import ServiceRequest
+        self.client.force_login(User.objects.create_user("a", password="x"))
+        self.client.post("/business/", {q[0]: "0" for q in BUSINESS})
+        pk = Assessment.objects.get().pk
+        self.assertContains(self.client.get("/business/"), "0/100")
+        self.assertTrue(self.client.get(f"/report/{pk}/").content.startswith(b"%PDF"))
+        self.assertContains(self.client.get("/dashboard/"), "No assessments yet")
+        self.client.force_login(User.objects.create_user("b", password="x"))
+        self.assertEqual(self.client.get(f"/report/{pk}/").status_code, 404)
+        self.client.post("/contact/", {"name": "N", "email": "n@example.com", "message": "Help"})
+        self.assertEqual(ServiceRequest.objects.count(), 1)
+        self.assertEqual(self.client.get("/admin/login/").status_code, 200)

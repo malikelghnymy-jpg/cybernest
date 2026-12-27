@@ -47,7 +47,7 @@ def assess(request):
 
 @login_required
 def dashboard(request):
-    history = list(Assessment.objects.filter(user=request.user)[:10])
+    history = list(Assessment.objects.filter(user=request.user, kind="personal")[:10])
     latest = describe(history[0].score, history[0].gaps) if history else None
     best = {}
     for r in QuizResult.objects.filter(user=request.user):

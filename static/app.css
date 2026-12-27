@@ -9,3 +9,4 @@ a{color:var(--cyan)}.logo{font-weight:800;letter-spacing:.08em;text-decoration:n
 .link{background:none;border:0;color:var(--cyan);font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--violet)}
 fieldset label{display:block}progress{width:100%;accent-color:var(--violet)}.narrow{max-width:26rem}
 input[type=text],input[type=password]{width:100%;padding:.6rem;border-radius:.4rem;border:1px solid var(--line);background:#0d1a38;color:var(--text)}
+input[type=email],textarea{width:100%;padding:.6rem;border-radius:.4rem;border:1px solid var(--line);background:#0d1a38;color:var(--text)}
